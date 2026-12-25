@@ -1,0 +1,28 @@
+erDiagram
+    USERS ||--o{ POSTS : creates
+    USERS ||--o{ COMMENTS : writes
+    POSTS ||--o{ COMMENTS : has
+
+    USERS {
+        int user_id PK
+        varchar name
+        varchar email UK
+        varchar password_hash
+        timestamp created_at
+    }
+
+    POSTS {
+        int post_id PK
+        int user_id FK
+        varchar title
+        text content
+        timestamp created_at
+    }
+
+    COMMENTS {
+        int comment_id PK
+        int post_id FK
+        int user_id FK
+        text comment_text
+        timestamp created_at
+    }
